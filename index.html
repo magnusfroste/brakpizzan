@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bråkpizzan – bråk med pizza</title>
+  <meta name="description" content="Gästerna beställer bråkdelar av pizza. Skär, servera, jämför och hitta bråk som är lika mycket – och tjäna dricks!">
+  <meta name="theme-color" content="#b5361b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+    <section class="screen" id="home">
+      <h1>Bråkpizzan</h1>
+      <p class="lead">Gästerna beställer bråkdelar av pizza. Skär, servera, jämför och hitta bråk som är lika mycket – och tjäna dricks!</p>
+      <div class="stations"><button class="station" data-go="serve" type="button"><span class="emoji">🍕</span><b>Servera</b><small>tryck på rätt antal bitar</small><i id="star-serve"></i></button><button class="station" data-go="compare" type="button"><span class="emoji">⚖️</span><b>Vilken är störst?</b><small>jämför två bråk</small><i id="star-compare"></i></button><button class="station" data-go="equal" type="button"><span class="emoji">🟰</span><b>Lika mycket</b><small>hitta bråket som är lika stort</small><i id="star-equal"></i></button><button class="station" data-go="quiz" type="button"><span class="emoji">📝</span><b>Quiz</b><small>bråk, decimaltal och procent</small><i id="star-quiz"></i></button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+    <section class="screen" id="serve" hidden>
+      <h2>Servera <span class="count" id="serve-count"></span></h2>
+      <p class="task" id="order"></p>
+      <div class="stage"><svg id="pizza" class="pizza" viewBox="-110 -110 220 220" aria-label="Pizzan – tryck på bitarna"></svg></div>
+      <div class="row"><button class="primary" id="serve-go" type="button">🛎️ Servera</button><span class="tips" id="tips">💰 0 kr dricks</span></div>
+      <p class="feedback" id="serve-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="compare" hidden>
+      <h2>Vilken är störst? <span class="count" id="cmp-count"></span></h2>
+      <p class="task">Tryck på pizzan med <b>mest</b> pizza – eller på = om de är lika.</p>
+      <div class="duel"><button class="pick" id="cmp-a" type="button"></button><button class="pick eq" id="cmp-eq" type="button">=</button><button class="pick" id="cmp-b" type="button"></button></div>
+      <p class="streak" id="streak"></p>
+      <p class="feedback" id="cmp-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="equal" hidden>
+      <h2>Lika mycket <span class="count" id="eq-count"></span></h2>
+      <p class="question" id="eq-q"></p>
+      <div class="stage"><svg id="eq-pizza" class="pizza small" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+      <div class="choices" id="eq-choices"></div>
+      <p class="feedback" id="eq-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="quiz" hidden>
+      <h2>Quiz <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
